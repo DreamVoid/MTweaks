@@ -69,6 +69,25 @@ public final class Prefs {
         return getBoolean(resolveKey(resId), defValue);
     }
 
+    public static String getString(String key, String defValue) {
+        SharedPreferences prefs = sPrefs;
+        if (prefs == null || key == null) {
+            warnMissing();
+            return defValue;
+        }
+        try {
+            String value = prefs.getString(key, defValue);
+            return value == null ? defValue : value;
+        } catch (Throwable e) {
+            Logger.w("getString(" + key + ") failed: " + e);
+            return defValue;
+        }
+    }
+
+    public static String getString(int resId, String defValue) {
+        return getString(resolveKey(resId), defValue);
+    }
+
     public static Set<String> getStringSet(int resId, Set<String> defValues) {
         return getStringSet(resolveKey(resId), defValues);
     }

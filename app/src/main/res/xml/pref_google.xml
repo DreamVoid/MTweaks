@@ -23,6 +23,13 @@
             android:key="@string/key_pixel_launcher_no_adaptive_icon"
             android:title="@string/pref_pixel_launcher_no_adaptive_icon"
             android:summary="@string/pref_pixel_launcher_no_adaptive_icon_summary" />
+        <ListPreference
+            android:defaultValue="0"
+            android:entries="@array/pref_pixel_launcher_taskbar_navigation_entries"
+            android:entryValues="@array/pref_pixel_launcher_taskbar_navigation_values"
+            android:key="@string/key_pixel_launcher_taskbar_navigation"
+            android:summary="@string/pref_pixel_launcher_taskbar_navigation_summary"
+            android:title="@string/pref_pixel_launcher_taskbar_navigation" />
     </PreferenceCategory>
 
     <PreferenceCategory
