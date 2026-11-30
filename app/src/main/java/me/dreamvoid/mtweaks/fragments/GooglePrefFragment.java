@@ -4,7 +4,7 @@ import li.lingfeng.ltweaks.fragments.BasePrefFragment;
 import me.dreamvoid.mtweaks.R;
 
 /**
- * Placeholder group screen. Kept so features can be added back later.
+ * Google 功能分组。
  */
 public class GooglePrefFragment extends BasePrefFragment {
 

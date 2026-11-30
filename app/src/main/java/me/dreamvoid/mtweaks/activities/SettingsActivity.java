@@ -62,6 +62,9 @@ public class SettingsActivity extends AppCompatActivity {
 
     /**
      * Replaces the content with a feature group and keeps the landing screen in the back stack.
+     *
+     * @param fragment feature group to show
+     * @param title    title of the feature group
      */
     public void openPreferenceFragment(@NonNull Fragment fragment, @NonNull CharSequence title) {
         getSupportFragmentManager().beginTransaction()

@@ -4,8 +4,7 @@ import android.util.Log;
 import io.github.libxposed.api.XposedInterface;
 
 /**
- * Logger for the modern (libxposed API 102) part of the module.
- * Falls back to android.util.Log when no framework is attached (module app process).
+ * 模块与 hook 进程共用的日志封装。
  */
 public final class Logger {
 

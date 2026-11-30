@@ -12,9 +12,8 @@ import me.dreamvoid.mtweaks.prefs.ScopeRequest;
 import me.dreamvoid.mtweaks.utils.TrustAgentUtils;
 
 /**
- * Created by smallville on 2017/1/4.
+ * 系统 / 工具功能分组。
  */
-
 public class SystemPrefFragment extends BasePrefFragment {
 
     @Override

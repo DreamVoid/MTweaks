@@ -25,6 +25,8 @@ public final class UiUtils {
 
     /**
      * Draws the activity edge-to-edge and keeps its content clear of the system bars.
+     *
+     * @param activity activity to configure
      */
     public static void enableEdgeToEdge(@NonNull ComponentActivity activity) {
         enableEdgeToEdge(activity, true);
@@ -33,8 +35,9 @@ public final class UiUtils {
     /**
      * Draws the activity edge-to-edge.
      *
+     * @param activity           activity to configure
      * @param applyContentInsets whether to pad the content view with the system bar insets; pass
-     *                           {@code false} when the layout consumes the insets itself.
+     *                           {@code false} when the layout consumes the insets itself
      */
     public static void enableEdgeToEdge(@NonNull ComponentActivity activity,
                                         boolean applyContentInsets) {
@@ -43,6 +46,7 @@ public final class UiUtils {
                 SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
                 SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT));
 
+        // false 时由布局自行处理 insets。
         if (applyContentInsets) {
             View decor = activity.getWindow().getDecorView();
             // Apply the insets once the activity has installed its real content view.
@@ -71,10 +75,6 @@ public final class UiUtils {
         ViewCompat.requestApplyInsets(target);
     }
 
-    /**
-     * Returns the sub-decor (the direct child of {@link Window#getDecorView()} that contains both
-     * the action bar and {@code android.R.id.content}) so that padding it keeps every bar visible.
-     */
     private static View findInsetTarget(Activity activity) {
         Window window = activity.getWindow();
         View decor = window.getDecorView();

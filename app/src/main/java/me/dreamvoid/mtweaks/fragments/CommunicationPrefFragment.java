@@ -4,7 +4,7 @@ import li.lingfeng.ltweaks.fragments.BasePrefFragment;
 import me.dreamvoid.mtweaks.R;
 
 /**
- * Placeholder group screen. Kept so features can be added back later.
+ * 通信功能分组（暂未提供功能）。
  */
 public class CommunicationPrefFragment extends BasePrefFragment {
 

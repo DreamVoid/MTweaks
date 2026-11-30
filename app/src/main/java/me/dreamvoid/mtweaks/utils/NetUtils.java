@@ -13,8 +13,7 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 
 /**
- * Reads the current Wi-Fi connection in a way that survives Android's SSID/BSSID redaction:
- * first {@link WifiManager#getConnectionInfo()}, then {@code NetworkCapabilities.getTransportInfo()}.
+ * 读取当前 Wi-Fi 连接信息。
  */
 public final class NetUtils {
 
@@ -85,9 +84,7 @@ public final class NetUtils {
         return connection;
     }
 
-    /**
-     * API 29+: the active Wi-Fi network exposes its {@link WifiInfo} through NetworkCapabilities.
-     */
+    // Android 10+ 可从 NetworkCapabilities 取得当前 WifiInfo。
     private static WifiInfo getWifiInfoFromConnectivity(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return null;
@@ -162,9 +159,6 @@ public final class NetUtils {
         return raw;
     }
 
-    /**
-     * Minimal reflective helper so the module does not depend on legacy XposedHelpers.
-     */
     private static final class Reflect {
         private static Object call(Object target, String methodName, Object... args) throws Exception {
             Method method = Arrays.stream(target.getClass().getMethods())

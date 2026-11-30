@@ -12,7 +12,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 
 /**
- * 拒绝应用通过窗口属性强制覆盖屏幕亮度，作用域为系统框架。
+ * 拒绝应用通过窗口属性强制覆盖屏幕亮度。
  */
 @XposedLoad(packages = PackageNames.ANDROID, prefs = "key_display_refuse_forced_brightness")
 public class XposedRefuseForcedBrightness extends FeatureModule {

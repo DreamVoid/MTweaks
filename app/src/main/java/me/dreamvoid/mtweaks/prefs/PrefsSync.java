@@ -12,8 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Mirrors the module app's preferences into the Xposed framework so that hooked processes can read
- * them through {@code XposedInterface.getRemotePreferences()}.
+ * 把模块偏好与共享文件同步到 Xposed 框架。
  */
 public final class PrefsSync {
 
@@ -62,7 +61,9 @@ public final class PrefsSync {
     }
 
     /**
-     * 当前已绑定的 Xposed 服务，未绑定时返回 {@code null}。
+     * 获取当前已绑定的 Xposed 服务。
+     *
+     * @return 已绑定的服务，未绑定时返回 {@code null}
      */
     public static XposedService getService() {
         synchronized (LOCK) {
@@ -90,7 +91,11 @@ public final class PrefsSync {
     }
 
     /**
-     * 写入模块共享数据目录中的文件，供 hook 进程按需读取；失败返回 {@code false}。
+     * 写入模块共享数据目录中的文件，供 hook 进程按需读取。
+     *
+     * @param name    文件名
+     * @param content 文件内容
+     * @return 写入成功返回 {@code true}，失败返回 {@code false}
      */
     public static boolean writeFile(String name, String content) {
         XposedService service;

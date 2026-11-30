@@ -7,21 +7,7 @@ import me.dreamvoid.mtweaks.xposed.core.FeatureModule;
 import me.dreamvoid.mtweaks.xposed.core.Hooks;
 
 /**
- * Forces the body temperature (BTS) feature of the Pixel Thermometer app to be available.
- * <p>
- * The old PixelThermometerBTEnabler hooked the (now removed) obfuscated class {@code blw}.
- * Newer versions moved the availability check into a feature helper whose conditions are:
- * <ul>
- *     <li>{@code ro.build.id} must not contain {@code UD1A};</li>
- *     <li>{@code DeviceConfig} flag {@code Thermometer__bts_enabled} must be true;</li>
- *     <li>the {@code BTSActivity} component must exist;</li>
- *     <li>the {@code is_bts_activated} preference must be true, otherwise the SIM country has to
- *     be in the enabled country list.</li>
- * </ul>
- * Instead of touching the obfuscated class names, this module hooks the stable framework APIs
- * used by that check. When the preference read is forced, the app itself enables the
- * {@code BTSActivity} component and returns true. The preference is never written, so turning
- * the switch off restores the hidden state after the app is restarted.
+ * 强制启用 Pixel 温度计的体温计功能。
  */
 @XposedLoad(packages = { PackageNames.PIXEL_HEALTH },
         prefs = "key_pixel_thermometer_force_bts")
@@ -46,10 +32,7 @@ public class XposedPixelThermometerBts extends FeatureModule {
         hookBuildId();
     }
 
-    /**
-     * The app caches {@code DeviceConfig.getBoolean("device_personalization_services",
-     * "Thermometer__bts_enabled", true)} when the feature helper is created.
-     */
+    // 应用创建特性对象时会缓存这个 DeviceConfig 开关。
     private void hookBtsFlag() {
         try {
             Class<?> deviceConfig = findClass(DEVICE_CONFIG_CLASS);
@@ -69,10 +52,8 @@ public class XposedPixelThermometerBts extends FeatureModule {
         }
     }
 
-    /**
-     * This is the decisive check: when the preference reads as true the app enables its
-     * {@code BTSActivity} component and reports the feature as available.
-     */
+    // 这个偏好决定应用是否启用 BTSActivity 并报告功能可用；不要写入，
+    // 关闭开关并重启应用即可恢复隐藏状态。
     private void hookBtsActivatedPreference() {
         try {
             Class<?> preferences = findClass(SHARED_PREFERENCES_IMPL_CLASS);
@@ -89,9 +70,7 @@ public class XposedPixelThermometerBts extends FeatureModule {
         }
     }
 
-    /**
-     * Some builds disable the feature by embedding {@code UD1A} in {@code ro.build.id}.
-     */
+    // 部分版本通过 ro.build.id 中的 UD1A 关闭该功能。
     private void hookBuildId() {
         try {
             Class<?> systemProperties = findClass(SYSTEM_PROPERTIES_CLASS);

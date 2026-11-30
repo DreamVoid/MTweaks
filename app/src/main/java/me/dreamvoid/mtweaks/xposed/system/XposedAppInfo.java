@@ -16,14 +16,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 
 /**
- * Created by lilingfeng on 2017/8/15.
- * <p>
- * Adds entries to the overflow menu of the application info page.
- * <p>
- * Android 16+ replaced the Settings app info page with a Compose screen
- * (com.android.settings.spa), so the old Fragment menu hooks no longer apply. Both
- * implementations are hooked here: the legacy {@code onCreateOptionsMenu} path and the
- * Compose {@code MoreOptionsScope} path.
+ * 在应用信息页的溢出菜单中添加自定义入口。
  */
 public abstract class XposedAppInfo extends FeatureModule {
 
@@ -33,15 +26,11 @@ public abstract class XposedAppInfo extends FeatureModule {
     private static final String SPA_MORE_OPTIONS_STATE = "com.android.settings.spa.app.appinfo.AppInfoSettingsMoreOptionsState";
     private static final String SPA_MORE_OPTIONS_SCOPE = "com.android.settingslib.spa.widget.scaffold.MoreOptionsScope";
 
-    /**
-     * The overflow entries are emitted by the menu content lambda. When the state getters
-     * are queried from anywhere else (the "should the overflow icon be shown" check), they
-     * report true so the icon is always visible once this module adds entries.
-     */
     private static final ThreadLocal<Boolean> IN_MORE_OPTIONS_CONTENT = new ThreadLocal<>();
 
     @Override
     protected void onLoad() throws Throwable {
+        // Android 16+ 应用信息页改为 Compose，旧 Fragment 与 SPA 菜单需同时 hook。
         final Pair<String, Integer>[] names = newMenuNames();
         if (names == null || names.length == 0) {
             return;
@@ -49,8 +38,6 @@ public abstract class XposedAppInfo extends FeatureModule {
         hookLegacyMenu(names);
         hookSpaMenu(names);
     }
-
-    // ------------------------------------------------------------- legacy fragment
 
     private void hookLegacyMenu(final Pair<String, Integer>[] names) {
         for (String className : new String[]{LEGACY_APP_INFO, DASHBOARD_APP_INFO}) {
@@ -98,8 +85,6 @@ public abstract class XposedAppInfo extends FeatureModule {
             return null;
         }
     }
-
-    // -------------------------------------------------------------------- compose
 
     private void hookSpaMenu(final Pair<String, Integer>[] names) {
         final Class<?> scopeClass;
@@ -150,11 +135,7 @@ public abstract class XposedAppInfo extends FeatureModule {
         }
     }
 
-    /**
-     * Android only shows the overflow icon when the native menu is non-empty. Report the
-     * state as non-empty outside of the menu content so the icon is shown for our entries
-     * as well, while the native entries themselves still use the real values.
-     */
+    // 原生菜单为空时系统不显示溢出图标，因此菜单内容之外也要报告非空。
     private void hookMoreOptionsStateVisibility() {
         try {
             Class<?> stateClass = findClass(SPA_MORE_OPTIONS_STATE);
@@ -181,14 +162,8 @@ public abstract class XposedAppInfo extends FeatureModule {
         }
     }
 
-    /**
-     * Emits the entries inside the menu content lambda.
-     * <p>
-     * Compose invokes this lambda in "gap" mode when the parent is being skipped, and no
-     * node may be emitted there, so emission is skipped in that case. The entries are also
-     * wrapped into a replaceable group so the group table stays consistent between
-     * compositions and recompositions (otherwise closing the menu crashes the app).
-     */
+    // Compose 跳过父节点时不能发射节点；条目还需包在 replaceable group 中，
+    // 否则菜单关闭时会因分组表不一致而崩溃。
     private void addComposeMenuItems(Object scope, Object composer, ApplicationInfo info,
                                      Pair<String, Integer>[] names, Class<?> function0Class) {
         if (scope == null || composer == null || info == null || info.packageName == null) {
@@ -267,8 +242,6 @@ public abstract class XposedAppInfo extends FeatureModule {
         }
         return -1;
     }
-
-    // --------------------------------------------------------------------- actions
 
     protected final Activity activity() {
         return Utils.getTopActivity();

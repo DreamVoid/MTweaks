@@ -153,9 +153,6 @@ public class XposedPixelLauncherAppSort extends FeatureModule {
         return "";
     }
 
-    /**
-     * Returns the pinyin/Latin section of a title, e.g. "A", "Z", "#" or "∙".
-     */
     private static String sectionOf(String title) {
         String key = title == null ? "" : title;
         String cached = SECTIONS.get(key);

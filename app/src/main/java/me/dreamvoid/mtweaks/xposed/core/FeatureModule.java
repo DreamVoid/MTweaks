@@ -9,10 +9,7 @@ import me.dreamvoid.mtweaks.utils.Logger;
 import java.util.List;
 
 /**
- * Base class for every feature, replacing the legacy {@code XposedBase}.
- * <p>
- * Feature classes are annotated with {@link XposedLoad} and instantiated by
- * {@link MTweaksModule}. Hooks use the libxposed API 102 interceptor chain directly.
+ * 所有 Xposed 功能的基类。
  */
 public abstract class FeatureModule {
 
@@ -74,8 +71,6 @@ public abstract class FeatureModule {
     protected Class<?> findClass(String name) {
         return Reflect.findClass(name, loader());
     }
-
-    // ---------------------------------------------------------------- hooks
 
     protected HookHandle findAndHookMethod(Class<?> cls, String methodName, Class<?>[] parameterTypes, Hooker hooker) {
         return Hooks.findAndHookMethod(cls, methodName, parameterTypes, hooker);

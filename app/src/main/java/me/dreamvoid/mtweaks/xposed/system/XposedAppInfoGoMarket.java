@@ -8,15 +8,13 @@ import me.dreamvoid.mtweaks.prefs.PackageNames;
 import me.dreamvoid.mtweaks.utils.Utils;
 
 /**
- * Created by lilingfeng on 2017/8/15.
+ * 在应用信息页添加跳转应用商店的菜单。
  */
 @XposedLoad(packages = PackageNames.ANDROID_SETTINGS,
         prefs = "key_app_info_go_market")
 public class XposedAppInfoGoMarket extends XposedAppInfo {
 
-    /**
-     * Matches the wording used by Settings for opening an app page in a store.
-     */
+    // 与设置页「在应用商店中查看」的措辞一致。
     private static final String MENU_VIEW_IN_MARKET = "在应用市场中查看";
 
     @Override

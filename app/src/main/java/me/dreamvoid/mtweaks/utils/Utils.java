@@ -22,8 +22,11 @@ public final class Utils {
     }
 
     /**
-     * Splits a value at the last occurrence of a separator; returns the value itself when the
-     * separator is missing or at an edge.
+     * Splits a value at the last occurrence of a separator.
+     *
+     * @param value     value to split
+     * @param separator separator character
+     * @return the two parts, or the original value when the separator is missing or at an edge
      */
     public static String[] splitByLastChar(String value, char separator) {
         if (value == null) {
@@ -43,6 +46,8 @@ public final class Utils {
 
     /**
      * Returns the currently resumed activity of the hooked process, if any.
+     *
+     * @return the resumed activity, or {@code null} when unavailable
      */
     public static Activity getTopActivity() {
         try {

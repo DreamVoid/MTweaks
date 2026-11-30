@@ -23,12 +23,8 @@ import me.dreamvoid.mtweaks.xposed.core.Hooks;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 
-
 /**
- * Adds a "clear all" button with a close icon to the bottom action row of the recents screen,
- * styled like the original screenshot / select buttons.
- * <p>
- * The launcher keeps owning its own clear all button, the added one only forwards the clicks.
+ * 在最近任务界面的操作栏添加「全部清除」按钮。
  */
 @XposedLoad(packages = { PackageNames.PIXEL_LAUNCHER},
         prefs = "key_pixel_launcher_clear_all_bottom")
@@ -167,10 +163,6 @@ public class XposedPixelLauncherClearAll extends FeatureModule {
         }
     }
 
-    /**
-     * The replica lives in the action row while the original button keeps its own place and its
-     * own fade in/out animation, so the launcher behaviour stays untouched.
-     */
     @SuppressLint("UseCompatTextViewDrawableApis")
     private Button createButton(View clearAll, ViewGroup target) {
         Context context = clearAll.getContext();
@@ -259,10 +251,6 @@ public class XposedPixelLauncherClearAll extends FeatureModule {
         return target.getChildCount() > 0 ? target.getChildAt(target.getChildCount() - 1) : null;
     }
 
-    /**
-     * Finds the bottom action row by looking for the screenshot / lens / select action button
-     * and returns its parent container.
-     */
     private ViewGroup findActionsContainer(ViewGroup group) {
         for (int i = 0; i < group.getChildCount(); ++i) {
             View child = group.getChildAt(i);
@@ -328,10 +316,6 @@ public class XposedPixelLauncherClearAll extends FeatureModule {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
-    /**
-     * Draws a plain cross using the color state list of the action row, so it greys out
-     * together with the other icons while the recents view is swiping.
-     */
     private static final class CloseIconDrawable extends Drawable {
 
         private static final float INSET_RATIO = 0.18f;

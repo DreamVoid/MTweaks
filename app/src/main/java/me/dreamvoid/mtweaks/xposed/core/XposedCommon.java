@@ -3,9 +3,8 @@ package me.dreamvoid.mtweaks.xposed.core;
 import android.os.Process;
 
 /**
- * Created by lilingfeng on 2017/6/30.
+ * 仅对用户安装应用生效的功能基类。
  */
-
 public abstract class XposedCommon extends FeatureModule {
     protected boolean isUserInstalledApp() {
         int uid = Process.myUid();

@@ -9,7 +9,7 @@ import me.dreamvoid.mtweaks.R;
 import me.dreamvoid.mtweaks.activities.SettingsActivity;
 
 /**
- * Landing screen: a plain list of feature groups, same visual language as system settings.
+ * 功能分组入口页面。
  */
 public class MainFragment extends Fragment {
 

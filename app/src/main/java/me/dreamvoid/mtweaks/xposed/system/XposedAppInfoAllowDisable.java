@@ -18,10 +18,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Created by lilingfeng on 2017/11/29.
- * <p>
- * Allows disabling any package from the application info page. The forced "disable" button
- * of a system app is painted red, so the risk is visible at a glance.
+ * 允许从应用信息页禁用系统核心应用。
  */
 @XposedLoad(packages = PackageNames.ANDROID_SETTINGS,
         prefs = "key_app_info_allow_disable")
@@ -34,20 +31,10 @@ public class XposedAppInfoAllowDisable extends XposedAppInfo {
     private static final String MATERIAL_ICON_BUTTON_KT = "androidx.compose.material3.IconButtonKt";
     private static final String MARK_RISKY = "mtweaks_risky_disable";
 
-    /**
-     * Packages whose disable button had to be force enabled by the module.
-     */
     private static final Set<String> FORCED_PACKAGES = ConcurrentHashMap.newKeySet();
-
-    /**
-     * Set while the marked button is being rendered, so its colors can be replaced.
-     */
     private static final ThreadLocal<Boolean> RENDERING_RISKY = new ThreadLocal<>();
 
-    /**
-     * Compose stores a color as {@code (argb << 32) | colorSpaceId}, sRGB being 0, so the
-     * packed longs below are opaque red / white and their translucent variants.
-     */
+    // Compose 的颜色为 (argb << 32) | colorSpaceId，sRGB 为 0。
     private static final long COLOR_RED = 0xFFFF000000000000L;
     private static final long COLOR_ON_RED = 0xFFFFFFFF00000000L;
     private static final long COLOR_RED_DISABLED = 0x4DFF000000000000L;
@@ -59,9 +46,7 @@ public class XposedAppInfoAllowDisable extends XposedAppInfo {
         hookSpaButton();
     }
 
-    /**
-     * Android 13 and older: the uninstall button is disabled for system apps.
-     */
+    // Android 13 及更早版本：系统应用的卸载按钮被禁用。
     private void hookLegacyButton() {
         try {
             Class<?> cls = findClass(LEGACY_APP_INFO);
@@ -90,11 +75,7 @@ public class XposedAppInfoAllowDisable extends XposedAppInfo {
         }
     }
 
-    /**
-     * Android 16+: the app info page is Compose based. The button is gated by
-     * {@code AppDisableButton.canBeDisabled(ApplicationInfo)} and rendered as a
-     * {@code FilledTonalButton} whose colors are replaced with red for system apps.
-     */
+    // Android 16+ 应用信息页为 Compose；系统应用按钮需额外染红。
     private void hookSpaButton() {
         final Class<?> composerClass;
         final Class<?> actionButtonClass;
@@ -144,11 +125,6 @@ public class XposedAppInfoAllowDisable extends XposedAppInfo {
         hookSpaButtonColors(actionButtonClass);
     }
 
-    /**
-     * Marks the button instance itself; the renderer receives the very same object.
-     * Only packages that had to be force enabled are marked, so the buttons of system apps
-     * that are already disposable keep their normal look.
-     */
     private Object markRiskyButton(Object actionButton, ApplicationInfo info) {
         if (actionButton == null || info == null || !FORCED_PACKAGES.contains(info.packageName)) {
             return actionButton;
@@ -169,10 +145,6 @@ public class XposedAppInfoAllowDisable extends XposedAppInfo {
                 && (info.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
     }
 
-    /**
-     * Replaces the {@code ButtonColors} of {@code FilledTonalButton} calls that belong to the
-     * forced disable button with a red scheme.
-     */
     private void hookSpaButtonColors(Class<?> actionButtonClass) {
         hookActionButtonRenderer(actionButtonClass);
         hookColoredComposable(MATERIAL_ICON_BUTTON_KT, "FilledIconButton",
@@ -181,11 +153,7 @@ public class XposedAppInfoAllowDisable extends XposedAppInfo {
                 "androidx.compose.material3.ButtonColors");
     }
 
-    /**
-     * Replaces the color object of a Material 3 button composable with a red scheme while the
-     * marked button is being rendered. The original colors come from the wallpaper based
-     * monet palette, so they have to be overridden explicitly.
-     */
+    // 只在渲染被标记的按钮时替换配色，其它按钮保留 Monet 动态色。
     private void hookColoredComposable(String ktClassName, String methodPrefix, String colorsClassName) {
         final Class<?> colorsClass;
         final Class<?> ktClass;
@@ -229,10 +197,7 @@ public class XposedAppInfoAllowDisable extends XposedAppInfo {
         }
     }
 
-    /**
-     * Flags the composition of the marked button so the color replacement above knows which
-     * {@code FilledTonalButton} belongs to it.
-     */
+    // 标记正在渲染的按钮，供颜色 hook 判断。
     private void hookActionButtonRenderer(Class<?> actionButtonClass) {
         try {
             Class<?> buttonsKt = findClass(SPA_ACTION_BUTTONS);

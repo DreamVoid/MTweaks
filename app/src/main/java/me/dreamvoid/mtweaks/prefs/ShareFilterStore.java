@@ -12,9 +12,6 @@ import me.dreamvoid.mtweaks.utils.Logger;
 
 /**
  * 隐藏分享入口集合的读写入口。
- * <p>
- * 远端偏好在被 hook 的进程中只在加载时读取一次快照，框架的增量更新并不可靠，
- * 因此这里额外把集合镜像到模块共享目录的文件中，hook 进程按需重新读取。
  */
 public final class ShareFilterStore {
 
@@ -29,9 +26,6 @@ public final class ShareFilterStore {
     private ShareFilterStore() {
     }
 
-    /**
-     * 将集合序列化为一行一个组件名的文本。
-     */
     public static String serialize(Set<String> hidden) {
         StringBuilder builder = new StringBuilder();
         for (String item : hidden) {
@@ -43,9 +37,6 @@ public final class ShareFilterStore {
         return builder.toString();
     }
 
-    /**
-     * 解析序列化文本，空内容视为空集合。
-     */
     public static Set<String> parse(String content) {
         if (content == null || content.isEmpty()) {
             return Set.of();
@@ -58,6 +49,8 @@ public final class ShareFilterStore {
 
     /**
      * hook 进程读取当前隐藏集合，最多每秒刷新一次。
+     *
+     * @return 当前隐藏的分享入口集合
      */
     public static Set<String> hidden() {
         long now = SystemClock.elapsedRealtime();
@@ -65,6 +58,7 @@ public final class ShareFilterStore {
             return sCached;
         }
         sCachedAt = now;
+        // 远端偏好只有加载时快照，优先读取模块镜像文件。
         Set<String> hidden = null;
         String content = Prefs.readRemoteFile(FILE_NAME);
         if (content != null) {
@@ -83,6 +77,8 @@ public final class ShareFilterStore {
 
     /**
      * 模块进程把集合写入共享文件，供 hook 进程即时读取。
+     *
+     * @param hidden 要隐藏的分享入口集合
      */
     public static void persist(Set<String> hidden) {
         String content = serialize(hidden);

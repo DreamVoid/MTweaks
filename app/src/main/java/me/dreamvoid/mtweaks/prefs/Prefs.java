@@ -14,10 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Preference access for both the module app process and hooked processes.
- * <p>
- * In the module process preferences live in device-protected private storage; in hooked processes
- * they are read through the Xposed framework's remote preferences (read-only).
+ * 模块进程与 hook 进程的偏好读取入口。
  */
 public final class Prefs {
 
@@ -33,6 +30,7 @@ public final class Prefs {
     }
 
     public static void attachHookedProcess(XposedInterface xposed) {
+        // hook 进程只能读取框架提供的远端偏好快照。
         sXposed = xposed;
         sPrefs = xposed.getRemotePreferences(REMOTE_GROUP);
         sAppContext = null;
@@ -91,7 +89,10 @@ public final class Prefs {
     }
 
     /**
-     * 读取模块共享数据目录下的文本文件，每次调用都从框架重新读取，失败返回 {@code null}。
+     * 读取模块共享数据目录下的文本文件，每次调用都从框架重新读取。
+     *
+     * @param name 文件名
+     * @return 文件内容，读取失败时返回 {@code null}
      */
     public static String readRemoteFile(String name) {
         XposedInterface xposed = sXposed;

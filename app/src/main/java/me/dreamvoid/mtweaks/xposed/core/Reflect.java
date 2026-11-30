@@ -9,11 +9,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Reflection helpers replacing the removed {@code XposedHelpers}.
- * <p>
- * Method/constructor invocations go through {@link XposedInterface#getInvoker}, which bypasses
- * access checks. Field reads use plain reflection; static final writes fall back to
- * {@code sun.misc.Unsafe} because Android 16/17 rejects them through reflection.
+ * 反射工具，必要时用 Unsafe 写入 final 字段。
  */
 public final class Reflect {
 
@@ -208,13 +204,6 @@ public final class Reflect {
         setObjectField(obj, findField(obj.getClass(), name), value);
     }
 
-    /**
-     * 写入实例字段，必要时用 Unsafe 绕过 Android 16/17 对 final 字段的限制。
-     *
-     * @param obj   目标对象
-     * @param field 目标字段
-     * @param value 新值
-     */
     public static void setObjectField(Object obj, Field field, Object value) {
         if (Modifier.isStatic(field.getModifiers())) {
             throw new IllegalArgumentException(field + " is not an instance field");

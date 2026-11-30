@@ -37,9 +37,6 @@ public final class TrustAgentUtils {
     private TrustAgentUtils() {
     }
 
-    /**
-     * Returns whether the WiFi trust agent service is bound, i.e. enabled by the user.
-     */
     public static boolean isTrustAgentActive() {
         return Prefs.getBoolean(R.string.key_trust_agent_active, false);
     }
@@ -47,7 +44,8 @@ public final class TrustAgentUtils {
     /**
      * Opens the advanced security page and highlights the trust agent entry to use next.
      *
-     * @return whether a settings activity accepted the intent.
+     * @param context context used to start the settings activity
+     * @return whether a settings activity accepted the intent
      */
     public static boolean openTrustAgentSettings(Context context) {
         String key = buildHighlightKey(context);
@@ -79,10 +77,7 @@ public final class TrustAgentUtils {
         return index != null ? KEY_TRUST_AGENT_PREFIX + index : KEY_MANAGE_TRUST_AGENTS;
     }
 
-    /**
-     * Returns this agent's index among the entries listed by the settings page, that is enabled
-     * trust agents with a settings activity and a title.
-     */
+    // 设置页只列出已启用、带设置入口和标题的可信代理，索引需按同样条件计算。
     private static Integer findSettingsEntryIndex(Context context) {
         PackageManager pm = context.getPackageManager();
         ComponentName own = new ComponentName(context, WlanTrustAgent.class);

@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 将电源菜单的“重启”替换为 LineageOS 风格的高级电源菜单。
+ * 将电源菜单的“重启”替换为高级电源菜单。
  */
 @XposedLoad(packages = {PackageNames.ANDROID, PackageNames.SYSTEMUI}, prefs = "key_system_advanced_power_menu")
 public class XposedAdvancedPowerMenu extends FeatureModule {
@@ -202,10 +202,7 @@ public class XposedAdvancedPowerMenu extends FeatureModule {
         return items;
     }
 
-    /**
-     * 在原版电源菜单的 GlobalActionsLayoutLite 内换成重启网格，
-     * 让原生的 alpha / 位移 / 模糊 / 调暗动画直接作用到我们的内容上。
-     */
+    // 直接替换原对话框内容，让原生 alpha/位移/模糊/调暗动画继续作用。
     private boolean showRestartMenuInPlace(Object outer, List<MenuItem> items) {
         try {
             Object delegate = Reflect.getObjectField(outer, "mDelegate");
@@ -246,9 +243,6 @@ public class XposedAdvancedPowerMenu extends FeatureModule {
         }
     }
 
-    /**
-     * 复用 SystemUI 自己的 startAnimation，产生与原版一致的淡入/位移效果。
-     */
     private void playNativeAnimation(Object delegate, Dialog dialog, boolean showing) {
         try {
             Runnable noop = () -> {
@@ -297,9 +291,7 @@ public class XposedAdvancedPowerMenu extends FeatureModule {
         return panel;
     }
 
-    /**
-     * 在 ConstraintLayout 里居中放置面板，用反射构造，避免引入 androidx 依赖。
-     */
+    // 反射构造 ConstraintLayout 参数，避免引入 androidx 依赖。
     private static ViewGroup.LayoutParams createCenteredLayoutParams(ViewGroup parent) {
         try {
             Class<?> paramsClass = Class.forName("androidx.constraintlayout.widget.ConstraintLayout$LayoutParams", false, parent.getClass().getClassLoader());

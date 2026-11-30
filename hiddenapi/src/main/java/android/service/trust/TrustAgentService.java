@@ -4,10 +4,6 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
-/**
- * Created by lilingfeng on 2017/7/6.
- */
-
 public class TrustAgentService extends Service {
 
     public static final int FLAG_GRANT_TRUST_DISMISS_KEYGUARD = 1;

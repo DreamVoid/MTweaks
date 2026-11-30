@@ -13,7 +13,7 @@ import me.dreamvoid.mtweaks.utils.Utils;
 import java.io.File;
 
 /**
- * Created by lilingfeng on 2017/8/15.
+ * 在应用信息页添加打开数据/APK 目录的菜单。
  */
 @XposedLoad(packages = PackageNames.ANDROID_SETTINGS,
         prefs = "key_app_info_open_app_data_folder")

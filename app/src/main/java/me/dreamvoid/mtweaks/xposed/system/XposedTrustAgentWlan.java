@@ -14,8 +14,7 @@ import me.dreamvoid.mtweaks.xposed.core.Reflect;
 import java.util.List;
 
 /**
- * Grants {@code PROVIDE_TRUST_AGENT} to this module inside system_server and makes sure the trust
- * agent service survives {@code TrustManagerService#resolveAllowedTrustAgents}.
+ * 让系统信任本模块的 WLAN 可信代理。
  */
 @XposedLoad(packages = PackageNames.ANDROID, prefs = {}, uiKeys = "key_trust_agent_wlan")
 public class XposedTrustAgentWlan extends FeatureModule {

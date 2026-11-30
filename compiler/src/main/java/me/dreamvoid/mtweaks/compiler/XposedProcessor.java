@@ -93,8 +93,6 @@ public class XposedProcessor extends AbstractProcessor {
         return true;
     }
 
-    // ------------------------------------------------------------------ API 102 registry
-
     private void generateModuleRegistry(TypeElement xposedElement, RoundEnvironment env) throws Exception {
         JavaFileObject genFile = processingEnv.getFiler()
                 .createSourceFile("me.dreamvoid.mtweaks.xposed.core.ModuleRegistry");
@@ -149,12 +147,7 @@ public class XposedProcessor extends AbstractProcessor {
         writer.close();
     }
 
-    // ------------------------------------------------------------------ scope suggestions
-
-    /**
-     * Generates {@code me.dreamvoid.mtweaks.prefs.FeatureScopes}, mapping every preference key of a
-     * feature to the packages it has to be scoped in.
-     */
+    // 生成偏好键到作用域包名的映射。
     private void generateFeatureScopes(TypeElement xposedElement, RoundEnvironment env) throws Exception {
         Map<String, LinkedHashSet<String>> scopes = new LinkedHashMap<>();
         for (Element element_ : env.getElementsAnnotatedWith(xposedElement)) {
@@ -206,12 +199,6 @@ public class XposedProcessor extends AbstractProcessor {
         writer.write("        BY_KEY = Collections.unmodifiableMap(scopes);\n");
         writer.write("    }\n\n");
         writer.write("    private FeatureScopes() {\n    }\n\n");
-        writer.write("    /**\n");
-        writer.write("     * Returns the packages the given preference key needs in the module scope.\n");
-        writer.write("     *\n");
-        writer.write("     * @param key preference key, may be {@code null}\n");
-        writer.write("     * @return packages, empty when the key is unknown\n");
-        writer.write("     */\n");
         writer.write("    public static String[] packagesFor(String key) {\n");
         writer.write("        String[] packages = key == null ? null : BY_KEY.get(key);\n");
         writer.write("        return packages == null ? new String[0] : packages.clone();\n");
@@ -219,8 +206,6 @@ public class XposedProcessor extends AbstractProcessor {
         writer.write("}");
         writer.close();
     }
-
-    // ------------------------------------------------------------------ pref keys
 
     private void generatePrefKeys(String className, Map<Integer, String> keys) throws Exception {
         JavaFileObject genFile = processingEnv.getFiler().createSourceFile(className);
@@ -301,10 +286,7 @@ public class XposedProcessor extends AbstractProcessor {
         return result;
     }
 
-    /**
-     * Reads the resource ids with their final values; the Java compile task depends on
-     * {@code process<Variant>Resources} so this file exists during annotation processing.
-     */
+    // JavaCompile 已依赖 process<Variant>Resources，处理注解时 R.txt 应已存在。
     private File findRTxt() {
         if (mAppPath == null) {
             return null;
