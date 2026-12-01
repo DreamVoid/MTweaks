@@ -91,6 +91,8 @@
     <string name="pref_category_gestures">手势</string>
     <string name="pref_system_advanced_power_menu">高级电源菜单</string>
     <string name="pref_system_advanced_power_menu_summary">仅 Android 12+\n作用域：系统框架、系统界面</string>
+    <string name="pref_system_status_bar_brightness_control">状态栏滑动调节亮度</string>
+    <string name="pref_system_status_bar_brightness_control_summary">类似 LineageOS 的状态栏滑动调节亮度\n仅 Android 17+\n作用域：系统界面</string>
 
     <string name="pref_category_screen_capture">屏幕捕获</string>
     <string name="pref_capture_force_screen_capture">强制启用屏幕捕获</string>
