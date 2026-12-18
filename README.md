@@ -24,6 +24,7 @@
   - 保持亮屏
   - 高级电源菜单
   - 状态栏滑动调节亮度
+  - WLAN 每次连接随机 MAC
 
 部分功能来自以下代码，并进行了修复和改进：
 - [L Tweaks](https://github.com/bluesky139/LTweaks)
