@@ -26,8 +26,8 @@
     <string name="pref_category_pixel_launcher">Pixel 启动器</string>
     <string name="pref_pixel_launcher_clear_all_bottom">在最近任务界面的下方添加全部清除按钮</string>
     <string name="pref_pixel_launcher_clear_all_bottom_summary">作用域：Pixel 启动器</string>
-    <string name="pref_pixel_launcher_themed_icon_pack">带主题的图标包</string>
-    <string name="pref_pixel_launcher_themed_icon_pack_summary">作用域：Pixel 启动器</string>
+    <string name="pref_pixel_launcher_icon_pack">图标包</string>
+    <string name="pref_pixel_launcher_icon_pack_summary">作用域：Pixel 启动器</string>
     <string name="pref_pixel_launcher_better_app_sort">更好的首字母排序</string>
     <string name="pref_pixel_launcher_better_app_sort_summary">让应用抽屉的中文应用按拼音与英文应用自然排序\n作用域：Pixel 启动器</string>
     <string name="pref_pixel_launcher_no_adaptive_icon">禁止自适应图标</string>
@@ -44,9 +44,7 @@
         <item>1</item>
         <item>2</item>
     </string-array>
-    <string name="pref_pixel_launcher_themed_icon_pack_system">系统图标</string>
-    <string name="pref_pixel_launcher_themed_icon_pack_play">（Play 版）</string>
-    <string name="pref_pixel_launcher_themed_icon_pack_nightly">（每夜版）</string>
+    <string name="pref_pixel_launcher_icon_pack_system">系统图标</string>
 
     <string name="pref_category_google_photos">Google 相册</string>
     <string name="pref_google_photos_spoof_pixel_xl">伪装成 Pixel XL</string>

@@ -6,14 +6,12 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
-import me.dreamvoid.mtweaks.R;
 import me.dreamvoid.mtweaks.prefs.PackageNames;
 
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * 查找已安装且可解析的图标包。
@@ -53,12 +51,9 @@ public final class IconPackScanner {
             if (label == null) {
                 continue;
             }
-            result.add(new IconPackInfo(packageName, decorateLabel(context, packageName, label)));
+            result.add(new IconPackInfo(packageName, label));
         }
-        result.sort((a, b) -> {
-            int rank = Integer.compare(rank(a.packageName()), rank(b.packageName()));
-            return rank != 0 ? rank : a.label().toString().compareToIgnoreCase(b.label().toString());
-        });
+        result.sort((a, b) -> a.label().toString().compareToIgnoreCase(b.label().toString()));
         return result;
     }
 
@@ -85,19 +80,6 @@ public final class IconPackScanner {
         return PackageNames.LAWNICONS.equals(packageName) || PackageNames.LAWNICONS_PLAY.equals(packageName) || PackageNames.LAWNICONS_NIGHTLY.equals(packageName);
     }
 
-    private static int rank(String packageName) {
-        if (PackageNames.LAWNICONS.equals(packageName)) {
-            return 0;
-        }
-        if (PackageNames.LAWNICONS_PLAY.equals(packageName)) {
-            return 1;
-        }
-        if (PackageNames.LAWNICONS_NIGHTLY.equals(packageName)) {
-            return 2;
-        }
-        return 10;
-    }
-
     private static CharSequence readLabel(PackageManager pm, String packageName) {
         try {
             ApplicationInfo info = pm.getApplicationInfo(packageName, 0);
@@ -105,18 +87,6 @@ public final class IconPackScanner {
         } catch (Throwable ignored) {
             return null;
         }
-    }
-
-    private static CharSequence decorateLabel(Context context, String packageName, CharSequence label) {
-        String text = label.toString();
-        String lower = text.toLowerCase(Locale.ROOT);
-        if (PackageNames.LAWNICONS_PLAY.equals(packageName) && !lower.contains("play")) {
-            return text + ModuleStrings.get(context, R.string.pref_pixel_launcher_themed_icon_pack_play, "（Play 版）");
-        }
-        if (PackageNames.LAWNICONS_NIGHTLY.equals(packageName) && !lower.contains("nightly")) {
-            return text + ModuleStrings.get(context, R.string.pref_pixel_launcher_themed_icon_pack_nightly, "（每夜版）");
-        }
-        return text;
     }
 
     private static boolean hasAppFilter(PackageManager pm, String packageName) {
