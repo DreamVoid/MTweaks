@@ -20,6 +20,11 @@
             android:key="@string/key_display_caffeine_tile"
             android:title="@string/pref_display_caffeine_tile"
             android:summary="@string/pref_display_caffeine_tile_summary" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="@string/key_display_qs_auto_brightness"
+            android:title="@string/pref_display_qs_auto_brightness"
+            android:summary="@string/pref_display_qs_auto_brightness_summary" />
     </PreferenceCategory>
 
     <PreferenceCategory

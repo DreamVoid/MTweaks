@@ -87,6 +87,10 @@
     <string name="pref_display_refuse_forced_brightness_summary">阻止应用设定强制性的临时的屏幕亮度\n仅 Android 10+\n作用域：系统框架</string>
     <string name="pref_display_caffeine_tile">保持亮屏</string>
     <string name="pref_display_caffeine_tile_summary">在快捷设置中添加“保持亮屏”图块\n仅 Android 17+\n作用域：系统界面</string>
+    <string name="pref_display_qs_auto_brightness">快捷设置自动调节亮度切换</string>
+    <string name="pref_display_qs_auto_brightness_summary">在快捷设置亮度滑条的右侧添加自动调节亮度按钮\n仅 Android 16+\n作用域：系统界面</string>
+    <string name="qs_auto_brightness_accessibility_on">自动调节亮度，已开启</string>
+    <string name="qs_auto_brightness_accessibility_off">自动调节亮度，已关闭</string>
     <string name="caffeine_tile_label">保持亮屏</string>
     <string name="caffeine_tile_accessibility_on">保持亮屏，已开启</string>
     <string name="caffeine_tile_accessibility_off">保持亮屏，已关闭</string>

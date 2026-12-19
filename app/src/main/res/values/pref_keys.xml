@@ -25,6 +25,7 @@
 
     <string name="key_display_refuse_forced_brightness">key_display_refuse_forced_brightness</string>
     <string name="key_display_caffeine_tile">key_display_caffeine_tile</string>
+    <string name="key_display_qs_auto_brightness">key_display_qs_auto_brightness</string>
     <string name="key_system_advanced_power_menu">key_system_advanced_power_menu</string>
     <string name="key_system_status_bar_brightness_control">key_system_status_bar_brightness_control</string>
     <string name="key_wifi_mac_randomization_always">key_wifi_mac_randomization_always</string>
