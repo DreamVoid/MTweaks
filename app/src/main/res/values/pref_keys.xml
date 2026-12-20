@@ -9,6 +9,7 @@
     <string name="key_pixel_launcher_taskbar_navigation">key_pixel_launcher_taskbar_navigation</string>
     <string name="key_google_photos_spoof_pixel_xl">key_google_photos_spoof_pixel_xl</string>
     <string name="key_pixel_thermometer_force_bts">key_pixel_thermometer_force_bts</string>
+    <string name="key_documentsui_show_launcher_icon">key_documentsui_show_launcher_icon</string>
 
     <!--Shopping-->
 

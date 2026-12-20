@@ -49,4 +49,13 @@
             android:title="@string/pref_pixel_thermometer_force_bts"
             android:summary="@string/pref_pixel_thermometer_force_bts_summary" />
     </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/pref_category_documentsui">
+        <me.dreamvoid.mtweaks.preferences.DocumentsUiLauncherSwitchPreference
+            android:defaultValue="false"
+            android:key="@string/key_documentsui_show_launcher_icon"
+            android:title="@string/pref_documentsui_show_launcher_icon"
+            android:summary="@string/pref_documentsui_show_launcher_icon_summary" />
+    </PreferenceCategory>
 </PreferenceScreen>

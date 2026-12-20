@@ -13,6 +13,8 @@
   - 伪装成 Pixel XL
 - Pixel 温度计
   - 强制启用体温计
+- 文件（`com.google.android.documentsui`）
+  - 显示桌面图标
 - 系统 / 调试
   - 可信 WLAN
   - 打开应用数据/APK文件夹

@@ -54,6 +54,10 @@
     <string name="pref_pixel_thermometer_force_bts">强制启用体温计</string>
     <string name="pref_pixel_thermometer_force_bts_summary">忽略体温计的地区限制，使其永远可用\n只有带红外温度传感器的 Pixel 机型可用\n作用域：Pixel 温度计</string>
 
+    <string name="pref_category_documentsui">文件</string>
+    <string name="pref_documentsui_show_launcher_icon">显示桌面图标</string>
+    <string name="pref_documentsui_show_launcher_icon_summary">让默认没有图标的“文件”显示图标\n需要重新启动“文件”应用\n作用域：文件</string>
+
     <!-- Google Play -->
 
 
