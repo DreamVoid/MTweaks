@@ -108,9 +108,9 @@
 
     <string name="pref_category_network">网络</string>
     <string name="pref_wifi_mac_randomization_always">每次连接随机 MAC</string>
-    <string name="pref_wifi_mac_randomization_always_summary">为 WLAN 网络增加“使用每次连接随机分配的MAC”选项\n默认值跟随开发者选项中的“为 Wi-Fi 网络随机生成非持久性 MAC 地址”设置\n仅 Android 12+\n作用域：系统框架、设置</string>
-    <string name="wifi_mac_random_per_connection">使用每次连接随机分配的MAC</string>
-    <string name="wifi_mac_random_per_network">使用每个网络随机分配的MAC</string>
+    <string name="pref_wifi_mac_randomization_always_summary">为 WLAN 网络增加“使用每次连接随机分配的 MAC”选项\n默认值跟随开发者选项中的“为 Wi-Fi 网络随机生成非持久性 MAC 地址”设置\n仅 Android 12+\n作用域：系统框架、设置</string>
+    <string name="wifi_mac_random_per_connection">使用每次连接随机分配的 MAC</string>
+    <string name="wifi_mac_random_per_network">使用每个网络随机分配的 MAC</string>
     <string name="wifi_mac_device">使用设备 MAC</string>
 
     <string name="pref_category_screen_capture">屏幕捕获</string>

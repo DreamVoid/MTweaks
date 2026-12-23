@@ -18,7 +18,7 @@ import me.dreamvoid.mtweaks.xposed.google.iconpack.ModuleStrings;
 import java.lang.reflect.Field;
 
 /**
- * 为 WLAN 隐私设置增加“使用每次连接随机分配的MAC”选项。
+ * 为 WLAN 隐私设置增加“使用每次连接随机分配的 MAC”选项。
  */
 @XposedLoad(packages = {PackageNames.ANDROID, PackageNames.ANDROID_SETTINGS}, prefs = "key_wifi_mac_randomization_always")
 public class XposedWifiMacRandomization extends FeatureModule {
@@ -33,8 +33,8 @@ public class XposedWifiMacRandomization extends FeatureModule {
     private static final int PREF_INDEX_DEVICE = 2;
     private static final String[] PRIVACY_VALUES = {"100", "1", "0"};
     private static final String[] PRIVACY_ENTRIES_FALLBACK = {
-            "使用每次连接随机分配的MAC",
-            "使用每个网络随机分配的MAC",
+            "使用每次连接随机分配的 MAC",
+            "使用每个网络随机分配的 MAC",
             "使用设备 MAC"
     };
 
